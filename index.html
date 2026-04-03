@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buat aca</title>
+    <!-- Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* RESET & BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Pastel Gradient Complex Animated */
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fbc2eb 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* BACKGROUND ORBS */
+        .glowing-orb {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            filter: blur(40px);
+            z-index: 1;
+            animation: orbMove 10s infinite alternate ease-in-out;
+        }
+
+        .orb1 {
+            width: 300px;
+            height: 300px;
+            top: -50px;
+            left: -50px;
+            background: rgba(255, 182, 193, 0.6);
+        }
+
+        .orb2 {
+            width: 400px;
+            height: 400px;
+            bottom: -100px;
+            right: -100px;
+            background: rgba(161, 140, 209, 0.5);
+            animation-delay: -5s;
+        }
+
+        @keyframes orbMove {
+            from {
+                transform: translate(0, 0) scale(1);
+            }
+
+            to {
+                transform: translate(30px, 40px) scale(1.1);
+            }
+        }
+
+        /* YOUTUBE HINT */
+        .yt-hint {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #d14168;
+            text-align: center;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 5px 15px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* GIFT BOX ANIMATION (START SCREEN) */
+        .start-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 1s ease;
+        }
+
+        .gift-wrapper {
+            position: relative;
+            cursor: pointer;
+            animation: floatGift 3s ease-in-out infinite;
+            z-index: 100;
+            width: 140px;
+            height: 120px;
+            transition: all 0.5s ease;
+        }
+
+        .gift-wrapper:hover {
+            transform: scale(1.05);
+            animation: shakeGift 0.5s ease;
+        }
+
+        .gift-wrapper.opened {
+            pointer-events: none;
+            animation: burst 1s ease forwards;
+        }
+
+        @keyframes burst {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.3);
+                opacity: 1;
+                filter: brightness(1.5);
+            }
+
+            100% {
+                transform: scale(3);
+                opacity: 0;
+            }
+        }
+
+        @keyframes floatGift {
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+                filter: drop-shadow(0 15px 10px rgba(209, 65, 104, 0.3));
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shakeGift {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            25% {
+                transform: rotate(-5deg);
+            }
+
+            50% {
+                transform: rotate(5deg);
+            }
+
+            75% {
+                transform: rotate(-5deg);
+            }
+
+            100% {
+                transform: rotate(0deg);
+            }
+        }
+
+        /* KOTAK BAWAH */
+        .gift-box {
+            position: absolute;
+            bottom: 0;
+            width: 140px;
+            height: 100px;
+            background: #ff5e78;
+            border-radius: 5px;
+            border: 3px solid #cc4b60;
+            box-shadow: inset -10px -10px 20px rgba(0, 0, 0, 0.1), 0 10px 20px rgba(0, 0, 0, 0.15);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        /* PITA VERTIKAL & HORIZONTAL KOTAK */
+        .gift-box::before {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 100%;
+            background: #ffd32a;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 2px solid #cca822;
+            border-right: 2px solid #cca822;
+        }
+
+        .gift-box::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 25px;
+            background: #ffd32a;
+            top: 50%;
+            transform: translateY(-50%);
+            border-top: 2px solid #cca822;
+            border-bottom: 2px solid #cca822;
+        }
+
+        /* TUTUP KOTAK (LID) */
+        .gift-lid {
+            position: absolute;
+            top: -20px;
+            left: -5px;
+            width: 150px;
+            height: 40px;
+            background: #ff7675;
+            border: 3px solid #cc4b60;
+            border-radius: 5px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 2;
+        }
+
+        .gift-lid::before {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 100%;
+            background: #ffd32a;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 2px solid #cca822;
+            border-right: 2px solid #cca822;
+        }
+
+        /* PITA SIMPUL DI ATAS TUTUP */
+        .gift-bow {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            z-index: 3;
+            transition: all 0.6s ease;
+        }
+
+        .bow-left,
+        .bow-right {
+            width: 40px;
+            height: 40px;
+            border: 5px solid #ffd32a;
+            border-radius: 50% 50% 0 50%;
+            transform: rotate(-45deg);
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .bow-right {
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(45deg);
+        }
+
+        /* EFEK KETIKA DIBUKA */
+        .gift-wrapper.opened .gift-lid {
+            transform: translateY(-80px) rotate(-20deg) scale(0.8);
+            opacity: 0;
+        }
+
+        .gift-wrapper.opened .gift-bow {
+            transform: translateY(-80px) translateX(-50%) rotate(-20deg) scale(0.8);
+            opacity: 0;
+        }
+
+        .gift-wrapper.opened .gift-box {
+            transform: translateY(30px) scale(0.9);
+            opacity: 0;
+        }
+
+        /* MAIN CARD */
+        .card-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 50;
+            transform: scale(0.8) translateY(50px);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card-container.show {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.35);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-top: 1px solid rgba(255, 255, 255, 0.9);
+            border-left: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1), inset 0 0 20px rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 40px;
+            width: 90vw;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        /* STAGES / STEPS inside the card */
+        .step {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            animation: fadeIn 0.8s ease-in-out forwards;
+        }
+
+        .step.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* TEXTS */
+        h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #b02a52;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 5px rgba(255, 255, 255, 0.5);
+        }
+
+        p.question {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        /* DIALOG BUTTONS */
+        .dialog-btns {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .dialog-btn {
+            padding: 10px 25px;
+            border-radius: 20px;
+            border: none;
+            background: rgba(255, 255, 255, 0.7);
+            color: #d14168;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .dialog-btn:hover {
+            background: white;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(209, 65, 104, 0.3);
+        }
+
+        /* PHOTO FRAME */
+        .photo-frame {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 6px solid rgba(255, 255, 255, 0.8);
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-frame:hover img {
+            transform: scale(1.1);
+        }
+
+        /* INTERACTIVE FLOWERS (FOTO GENERATE) */
+        .flower-wrapper {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .f-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.3s ease;
+            width: 80px;
+            height: 80px;
+        }
+
+        .f-item:hover {
+            transform: translateY(-10px) scale(1.1);
+        }
+
+        .flower-photo {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            animation: floatSlow 4s ease-in-out infinite;
+            transition: all 0.3s ease;
+        }
+
+        .flower-photo.clicked {
+            animation: popOut 0.5s ease forwards;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 1);
+            border: 3px solid #ffd32a;
+        }
+
+        @keyframes popOut {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.3);
+            }
+
+            100% {
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes floatSlow {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        /* DYNAMIC TEXT DISPLAY */
+        .flower-desc {
+            min-height: 80px;
+            font-size: 1rem;
+            color: #5d4050;
+            font-style: italic;
+            transition: all 0.3s ease;
+            margin-bottom: 10px;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .flower-desc.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* TYPEWRITER FINAL */
+        .typewriter-box {
+            font-size: 1.05rem;
+            color: #4a3340;
+            line-height: 1.6;
+            text-align: left;
+            width: 100%;
+            font-weight: 500;
+            margin-top: 15px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 20px;
+            min-height: 100px;
+            display: none;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        /* PETALS */
+        .petals-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .petal {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 218, 224, 0.7));
+            border-radius: 15px 0 15px 0;
+            box-shadow: 0 2px 10px rgba(255, 105, 135, 0.2);
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg) scale(0.5);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: translateY(50vh) rotate(180deg) scale(1);
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(360deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        .falling-shape {
+            position: absolute;
+            pointer-events: none;
+            animation: fall linear infinite;
+            z-index: 10;
+            text-shadow: 0 2px 5px rgba(255, 105, 135, 0.3);
+        }
+
+        /* ANIMASI TAMBAHAN */
+        .floating-bubble {
+            position: absolute;
+            bottom: -50px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: rise 8s infinite ease-in;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-120vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Audio Iframe Container Hiden */
+        #youtube-player {
+            position: absolute;
+            top: -9999px;
+            left: -9999px;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: -100;
+        }
+
+        /* COUNTDOWN SCREEN */
+        .countdown-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 300;
+            background: transparent;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease;
+        }
+
+        .cd-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #d14168;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .cd-number {
+            font-size: 5rem;
+            color: #d14168;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.4);
+            width: 130px;
+            height: 130px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            backdrop-filter: blur(10px);
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 30px rgba(209, 65, 104, 0.3);
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* RESPONSIVE MOBILE IPHONE 13 & OTHERS */
+        @media (max-width: 480px) {
+            .cd-number {
+                width: 100px;
+                height: 100px;
+                font-size: 3.5rem;
+            }
+
+            .cd-title {
+                font-size: 1.8rem;
+            }
+
+            .glass-card {
+                padding: 25px 15px;
+                width: 92vw;
+                max-width: 350px;
+                border-radius: 20px;
+                margin: 0;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            p.question {
+                font-size: 0.9rem;
+                margin-bottom: 15px;
+            }
+
+            #instructionText {
+                font-size: 0.8rem !important;
+                padding: 8px;
+            }
+
+            .dialog-btns {
+                flex-direction: column;
+                gap: 8px;
+                width: 100%;
+            }
+
+            .dialog-btn {
+                width: 100%;
+                padding: 10px;
+                font-size: 0.9rem;
+            }
+
+            .photo-frame {
+                width: 100px;
+                height: 100px;
+                margin-bottom: 15px;
+                border-width: 4px;
+            }
+
+            .flower-wrapper {
+                gap: 12px;
+                margin-bottom: 15px;
+                justify-content: center;
+                flex-wrap: wrap;
+                /* Wrap if needed, though they should fit */
+            }
+
+            .f-item {
+                width: 65px;
+                height: 65px;
+            }
+
+            .flower-desc {
+                font-size: 0.85rem;
+                min-height: 110px;
+                padding: 0 10px;
+            }
+
+            .typewriter-box {
+                font-size: 0.85rem;
+                padding: 15px;
+                margin-top: 10px;
+            }
+
+            .glowing-orb {
+                filter: blur(40px);
+            }
+
+            .orb1 {
+                width: 150px;
+                height: 150px;
+            }
+
+            .orb2 {
+                width: 180px;
+                height: 180px;
+            }
+
+            .gift-wrapper {
+                transform: scale(0.85);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- COUNTDOWN SCREEN -->
+    <div class="countdown-screen" id="countdownScreen">
+        <div class="cd-title">Siap siapp ya caa...</div>
+        <div class="cd-number" id="cdNumber">3</div>
+    </div>
+
+    <!-- Background Design -->
+    <div class="glowing-orb orb1"></div>
+    <div class="glowing-orb orb2"></div>
+    <div class="petals-container" id="petalsBox"></div>
+
+    <!-- YouTube Music AutoPlay -->
+    <div id="youtube-player"></div>
+
+    <!-- Tampilan Awal: KOTAK KADO ANIMASI -->
+    <div class="start-screen" id="startScreen" style="opacity: 0; pointer-events: none;">
+        <!-- Kotak Hadiah -->
+        <div class="gift-wrapper" id="giftBox">
+            <div class="gift-bow">
+                <div class="bow-left"></div>
+                <div class="bow-right"></div>
+            </div>
+            <div class="gift-lid"></div>
+            <div class="gift-box"></div>
+        </div>
+
+        <div class="yt-hint">🎵 Klik Kadonya</div>
+    </div>
+
+    <!-- Kartu Glassmorphism Utama -->
+    <div class="card-container" id="mainCard">
+        <div class="glass-card">
+
+            <!-- Tahap 1: Sapaan & Pertanyaan -->
+            <div class="step active" id="step1">
+                <h2>Halo Acaa sayaangg...</h2>
+                <p class="question">Gimana hari ini? Capek?</p>
+                <div class="dialog-btns">
+                    <button class="dialog-btn" onclick="nextStep(2)">Iya lumayan capek 🥺</button>
+                    <button class="dialog-btn" onclick="nextStep(2)">Ngga kok, semangat! 🥰</button>
+                </div>
+            </div>
+
+            <!-- Tahap 2: Bunga Interaktif -->
+            <div class="step" id="step2">
+                <div class="photo-frame">
+                    <!-- FOTO ACA ASLI -->
+                    <img src="images/aca.jpg" alt="Foto Aca"
+                        onerror="this.src='https://ui-avatars.com/api/?name=Aca&background=ffd1ff&color=d14168&size=150&bold=true'">
+                </div>
+                <p class="question" id="instructionText"
+                    style="font-size:0.95rem; margin-bottom:15px; background:rgba(255,255,255,0.5); padding:10px; border-radius:10px;">
+                    Sini aku punya sesuatu... Coba kamu sentuh foto-foto bunganya satu per satu ya dan tunggu!
+                </p>
+
+                <!-- FOTO BUNGA HASIL GENERATED -->
+                <div class="flower-wrapper">
+                    <div class="f-item" onclick="klikBunga(this, 'mawar')">
+                        <img src="images/mawar.png" alt="Mawar Merah" class="flower-photo" style="animation-delay: 0s;">
+                    </div>
+                    <div class="f-item" onclick="klikBunga(this, 'lily')">
+                        <img src="images/lily.png" alt="Lily" class="flower-photo" style="animation-delay: 0.5s;">
+                    </div>
+                    <div class="f-item" onclick="klikBunga(this, 'gerbera')">
+                        <img src="images/gerbera.png" alt="Gerbera" class="flower-photo" style="animation-delay: 1s;">
+                    </div>
+                </div>
+
+                <div class="flower-desc" id="flowerDesc">...</div>
+
+                <div class="typewriter-box" id="typewriterText"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // =======================================================
+        // SETUP LAGU YOUTUBE (GANTI KODE YOUTUBE DI SINI)
+        const youtubeCode = "AVLjdNL0yf8";
+
+        const countdownScreen = document.getElementById('countdownScreen');
+        const cdNumber = document.getElementById('cdNumber');
+        const giftBox = document.getElementById('giftBox');
+        const startScreen = document.getElementById('startScreen');
+        const mainCard = document.getElementById('mainCard');
+        const petalsBox = document.getElementById('petalsBox');
+        let audioPlayed = false;
+
+        // ANIMASI COUNTDOWN SAAT HALAMAN DIMUAT
+        window.onload = () => {
+            // Animasi gelembung tambahan biar makin ramai (animasinya banyak)
+            for (let i = 0; i < 15; i++) {
+                let bubble = document.createElement('div');
+                bubble.classList.add('floating-bubble');
+                bubble.style.width = Math.random() * 30 + 10 + 'px';
+                bubble.style.height = bubble.style.width;
+                bubble.style.left = Math.random() * 100 + 'vw';
+                bubble.style.animationDuration = Math.random() * 10 + 5 + 's';
+                bubble.style.animationDelay = Math.random() * 5 + 's';
+                document.body.appendChild(bubble);
+            }
+
+            let count = 3;
+            const cdInterval = setInterval(() => {
+                count--;
+                if (count > 0) {
+                    cdNumber.innerText = count;
+                    cdNumber.style.transform = 'scale(1.3)';
+                    setTimeout(() => { cdNumber.style.transform = 'scale(1)'; }, 200);
+                } else {
+                    clearInterval(cdInterval);
+                    cdNumber.innerText = "YAY!";
+                    cdNumber.style.transform = 'scale(1.3)';
+
+                    setTimeout(() => {
+                        countdownScreen.style.opacity = '0';
+                        startScreen.style.opacity = '1';
+                        startScreen.style.pointerEvents = 'auto';
+                        setTimeout(() => {
+                            countdownScreen.style.display = 'none';
+                        }, 1000);
+                    }, 800);
+                }
+            }, 1000);
+        };
+
+        // FUNGSI MEMBUKA KADO
+        giftBox.addEventListener('click', () => {
+            // Animasi meledak/terbuka
+            giftBox.classList.add('opened');
+
+            // Mainkan YouTube Music
+            if (!audioPlayed) {
+                const ytPlayer = document.getElementById('youtube-player');
+                ytPlayer.innerHTML = `<iframe src="https://www.youtube.com/embed/${youtubeCode}?autoplay=1&loop=1&playlist=${youtubeCode}&controls=0" allow="autoplay"></iframe>`;
+                audioPlayed = true;
+            }
+
+            // Transisi dari kado ke Kartu Utama
+            setTimeout(() => {
+                startScreen.style.opacity = '0';
+                startScreen.style.transform = 'scale(2)'; // zoom in transition
+
+                setTimeout(() => {
+                    startScreen.style.display = 'none';
+                    mainCard.classList.add('show');
+                    mulaiHujanKelopak();
+                }, 500);
+            }, 800); // Tunggu animasi kado terbuka dulu
+        });
+
+        // Pindah Langkah Interaksi
+        function nextStep(step) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + step).classList.add('active');
+        }
+
+        // Variabel untuk menyimpan progress klik bunga
+        let bungaDiklik = { "mawar": false, "lily": false, "gerbera": false };
+
+        function klikBunga(element, jenis) {
+            const descEl = document.getElementById('flowerDesc');
+            const img = element.querySelector('.flower-photo');
+
+            // Animasi klik foto pop up & glow
+            img.classList.remove('clicked');
+            void img.offsetWidth; // trigger reflow
+            img.classList.add('clicked');
+
+            // Set text sesuai bunga
+            descEl.classList.remove('show');
+            setTimeout(() => {
+                if (jenis === 'mawar') {
+                    descEl.innerHTML = "<b>Makna Mawar:</b><br>Lambang keberanianmu menghadapi lelahnya tugas dan kerasnya hari demi hari.";
+                } else if (jenis === 'lily') {
+                    descEl.innerHTML = "<b>Makna Lily:</b><br>Tanda ketulusan dan betapa mempesonanya dirimu apa adanya.";
+                } else if (jenis === 'gerbera') {
+                    descEl.innerHTML = "<b>Makna Gerbera:</b><br>Doaku agar senyum manismu selalu ceria walau sedang pusing dengan materi kuliah.";
+                }
+                descEl.classList.add('show');
+            }, 300); // Sinkronkan dengan animasi CSS
+
+            bungaDiklik[jenis] = true;
+
+            // Jika ketiga bunga sudah diklik, jalankan pesan penyemangat akhir
+            if (bungaDiklik['mawar'] && bungaDiklik['lily'] && bungaDiklik['gerbera']) {
+                setTimeout(() => {
+                    document.getElementById('instructionText').style.display = 'none';
+                    descEl.style.display = 'none'; // sembunyikan text bunga
+                    jalankanPesanAkhir();
+                }, 3500);
+            }
+        }
+
+        // Jalankan Efek Mesin Tik di akhir
+        function jalankanPesanAkhir() {
+            const box = document.getElementById('typewriterText');
+            box.style.display = 'block'; // Tampilkan kotak
+            box.scrollIntoView({ behavior: 'smooth', block: 'end' }); // Scroll kalau layarnya kekecilan
+
+            const teksAkhir = [
+                "Intinya... <br><b>Semangat terus ya kuliahnya! 💪🎓</b>",
+                "Aku tahu teknik kimia pusing HAHAHA, tugas, dan ujian kadang bikin capek banget.",
+                "Tapi kejar impianmu pelan-pelan, istirahatlah yang cukup secukupnya,",
+                "dan percayalah kamu pasti bisa ngelewatin semua prosesnya.",
+                "<br><i>Semangat terus yaa ca! ❤️</i>"
+            ].join("<br>");
+
+            // Efek Typewriter
+            let currentLen = 0;
+            let isTag = false;
+
+            function type() {
+                if (currentLen < teksAkhir.length) {
+                    let char = teksAkhir.charAt(currentLen);
+
+                    if (char === '<') isTag = true;
+                    if (char === '>') isTag = false;
+
+                    box.innerHTML = teksAkhir.substring(0, currentLen + 1);
+                    currentLen++;
+
+                    let delay = isTag ? 0 : 35; // ngebut pas di tag HTML
+                    setTimeout(type, delay);
+                }
+            }
+            type();
+        }
+
+        // Hujan Kelopak Murni JS & Emoticon (Bikin Animasi Lebih Banyak)
+        function mulaiHujanKelopak() {
+            // Buat hujan lebih ramai saat box dibuka pertama kali
+            for (let i = 0; i < 45; i++) {
+                spawnPetal(true);
+            }
+
+            setInterval(() => {
+                spawnPetal(false);
+                // Menambah extra kelopak acak biar makin rimbun
+                if (Math.random() > 0.3) spawnPetal(false);
+                if (Math.random() > 0.5) spawnPetal(false);
+            }, 180);
+        }
+
+        function spawnPetal(burst) {
+            const el = document.createElement('div');
+            const isEmoji = Math.random() > 0.4;
+            const kecepatan = Math.random() * 6 + 4; // 4-10 detik
+            const posKiri = Math.random() * 100;
+
+            if (isEmoji) {
+                el.classList.add('falling-shape');
+                // Banyak macam animasi yang jatuh
+                const types = ['🌸', '❤️', '✨', '💖', '🌼', '🦋', '⭐', '🌺', '💕'];
+                el.innerText = types[Math.floor(Math.random() * types.length)];
+                const size = Math.random() * 20 + 15;
+                el.style.fontSize = size + 'px';
+            } else {
+                el.classList.add('petal');
+                const size = Math.random() * 12 + 8;
+                el.style.width = size + 'px';
+                el.style.height = size + 'px';
+            }
+
+            el.style.left = posKiri + 'vw';
+            el.style.animationDuration = burst ? (kecepatan / 2) + 's' : kecepatan + 's';
+
+            petalsBox.appendChild(el);
+
+            setTimeout(() => { el.remove(); }, burst ? (kecepatan / 2) * 1000 : kecepatan * 1000);
+        }
+
+    </script>
+</body>
+
+</html>
